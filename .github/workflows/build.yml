@@ -22,7 +22,8 @@ jobs:
       - name: Unzip Web App
         run: |
           mkdir -p web_assets
-          unzip -o KisanSathiAI-App-V1.0.0-with-icon.zip -d web_assets/
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          unzip -o "$ZIP_FILE" -d web_assets/
 
       - name: Create Android WebView Project
         run: |
